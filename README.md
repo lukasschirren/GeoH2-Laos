@@ -1,0 +1,1 @@
+This work was partially funded by the Climate-Compatible Growth Programme (CCG). CCG is funded by UK aid from the UK government. However, the views expressed herein do not necessarily reflect the UK government's official policies
