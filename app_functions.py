@@ -47,7 +47,7 @@ def create_interactive_cost_map(hexagons, cost_column):
     }
     
     # Create base map
-    fig = px.choropleth_mapbox(
+    fig = px.choropleth_map(
         hexagons,
         geojson=hexagons.geometry.__geo_interface__,
         locations=hexagons.index,
@@ -55,7 +55,7 @@ def create_interactive_cost_map(hexagons, cost_column):
         color_discrete_map=dict(zip(labels, colors)),
         category_orders={'cost_category': labels},
         hover_data=list(hover_columns.keys()),
-        mapbox_style="carto-positron",
+        map_style="carto-positron",
         # opacity=0.7,
         center={"lat": 18, "lon": 103},
         zoom=5
@@ -90,45 +90,11 @@ def create_interactive_cost_map(hexagons, cost_column):
 
 def create_interactive_capacity_map(hexagons, capacity_column, vmin, vmax):
     """Creates an interactive capacity map using Plotly"""
-    fig = px.choropleth_mapbox(
-        hexagons,
-        geojson=hexagons.geometry.__geo_interface__,
-        locations=hexagons.index,
-        color=capacity_column,
-        color_continuous_scale="Viridis",
-        range_color=[vmin, vmax],
-        hover_data={capacity_column: ':.2f'},
-        mapbox_style="carto-positron",
-        opacity=0.7,
-        center={"lat": 18, "lon": 103},
-        zoom=5
-    )
-
-    fig.update_layout(
-        margin={"r":0,"t":0,"l":0,"b":0},
-        coloraxis_colorbar=dict(
-            title="Capacity [MW]",
-            thicknessmode="pixels",
-            thickness=15,
-            lenmode="pixels",
-            len=150,
-            yanchor="bottom",
-            y=0.03,
-            xanchor="left",
-            x=0.03,
-            bgcolor="black"
-        )
-    )
-
-    return fig
-
-def create_interactive_capacity_map(hexagons, capacity_column, vmin, vmax):
-    """Creates an interactive capacity map using Plotly"""
     # Create copy and mask zeros
     hexagons_copy = hexagons.copy()
     hexagons_copy.loc[hexagons_copy[capacity_column] == 0, capacity_column] = np.nan
 
-    fig = px.choropleth_mapbox(
+    fig = px.choropleth_map(
         hexagons_copy,
         geojson=hexagons_copy.geometry.__geo_interface__,
         locations=hexagons_copy.index,
@@ -136,7 +102,7 @@ def create_interactive_capacity_map(hexagons, capacity_column, vmin, vmax):
         color_continuous_scale="cividis",
         range_color=[vmin, vmax],
         hover_data={capacity_column: ':.2f'},
-        mapbox_style="carto-positron",
+        map_style="carto-positron",
         opacity=0.7,
         center={"lat": 18, "lon": 103},
         zoom=5
